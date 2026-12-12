@@ -1,5 +1,7 @@
 {
   "since": "2026-12-12",
   "updated": "2026-12-12",
-  "countries": {}
+  "countries": {
+    "HK": 1
+  }
 }
