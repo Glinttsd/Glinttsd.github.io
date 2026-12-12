@@ -4,7 +4,11 @@
   <div class="publication-content">
     {% if include.featured %}
       <h3><a href="#{{ paper.slug }}">{{ paper.short_title }}</a></h3>
-      <p>{% if lang == 'zh' %}{{ paper.title_zh }}{% else %}{{ paper.title | split: ': ' | last }}{% endif %}</p>
+      {% if lang == 'zh' %}
+        {{ paper.featured_summary_zh | default: paper.summary_zh | markdownify }}
+      {% else %}
+        {{ paper.featured_summary_en | default: paper.summary_en | markdownify }}
+      {% endif %}
       <a class="text-link" href="{{ paper.paper | escape }}">{{ copy.paper }} <span aria-hidden="true">↗</span></a>
     {% else %}
       <h3><a href="{{ paper.paper | escape }}" lang="en">{{ paper.title }}</a></h3>
