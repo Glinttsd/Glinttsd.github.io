@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -24,10 +25,26 @@ def country_totals(site, token, start, end):
         })
         request = Request(
             f"https://{site}.goatcounter.com/api/v0/stats/locations?{query}",
-            headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            },
         )
-        with urlopen(request, timeout=45) as response:
-            page = json.load(response)
+        try:
+            with urlopen(request, timeout=45) as response:
+                page = json.load(response)
+        except HTTPError as error:
+            message = f"GoatCounter locations API returned HTTP {error.code}"
+            if error.headers.get_content_type() == "application/json":
+                try:
+                    payload = json.loads(error.read(4096))
+                except ValueError:
+                    payload = {}
+                detail = payload.get("error") if isinstance(payload, dict) else None
+                if isinstance(detail, str):
+                    message += ": " + " ".join(detail.replace(token, "[redacted]").split())[:240]
+            raise RuntimeError(message) from None
 
         stats = page["stats"] or []
         for row in stats:
