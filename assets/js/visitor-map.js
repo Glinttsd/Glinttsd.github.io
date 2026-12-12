@@ -29,14 +29,15 @@
 
     const [first] = entries;
     const levels = new Map(entries.map(([code, count]) => [code, Math.max(1, Math.ceil(count / first[1] * 5))]));
-    for (const path of map.querySelectorAll('[data-region]')) {
-      const code = path.dataset.region;
+    for (const shape of map.querySelectorAll('[data-region]')) {
+      const code = shape.dataset.region;
       const amount = levels.get(code);
       if (!amount) continue;
-      path.dataset.amount = amount;
+      shape.dataset.amount = amount;
+      shape.removeAttribute('hidden');
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'title');
       label.textContent = `${names.of(code)} · ${numbers.format(snapshot.countries[code])}`;
-      path.append(label);
+      shape.append(label);
     }
 
     const table = map.querySelector('[data-map-table]');

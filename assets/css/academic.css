@@ -201,11 +201,12 @@ h3 { font-size: clamp(1.42rem, 2.1vw, 2.28rem); letter-spacing: -.018em; }
 .map-grid { display: grid; grid-template-columns: 2.15fr 1fr; align-items: start; gap: 1.75rem; margin-top: 1.8rem; }
 .map-graphic svg { display: block; width: 100%; height: auto; }
 .map-graphic path { fill: var(--map-base); stroke: var(--surface); stroke-width: .66; stroke-linejoin: round; }
-.map-graphic path[data-amount="1"], .legend-colors i:nth-child(1) { fill: var(--map-1); background: var(--map-1); }
-.map-graphic path[data-amount="2"], .legend-colors i:nth-child(2) { fill: var(--map-2); background: var(--map-2); }
-.map-graphic path[data-amount="3"], .legend-colors i:nth-child(3) { fill: var(--map-3); background: var(--map-3); }
-.map-graphic path[data-amount="4"], .legend-colors i:nth-child(4) { fill: var(--map-4); background: var(--map-4); }
-.map-graphic path[data-amount="5"], .legend-colors i:nth-child(5) { fill: var(--map-5); background: var(--map-5); }
+.map-graphic circle { stroke: var(--surface); stroke-width: 1.25; }
+.map-graphic [data-amount="1"], .legend-colors i:nth-child(1) { fill: var(--map-1); background: var(--map-1); }
+.map-graphic [data-amount="2"], .legend-colors i:nth-child(2) { fill: var(--map-2); background: var(--map-2); }
+.map-graphic [data-amount="3"], .legend-colors i:nth-child(3) { fill: var(--map-3); background: var(--map-3); }
+.map-graphic [data-amount="4"], .legend-colors i:nth-child(4) { fill: var(--map-4); background: var(--map-4); }
+.map-graphic [data-amount="5"], .legend-colors i:nth-child(5) { fill: var(--map-5); background: var(--map-5); }
 .map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .8rem; color: var(--muted); margin-top: .8rem; }
 .legend-colors { display: inline-flex; }
 .legend-colors i { width: 1.4rem; height: .65rem; }

@@ -1,6 +1,6 @@
 {% assign stats_url = site.visitor_analytics.data_url | default: '' | strip %}
 {% if stats_url == '' and visitor_site != '' %}
-  {% assign stats_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/visitor-stats/visitors.json' %}
+  {% assign stats_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/refs/heads/visitor-stats/visitors.json' %}
 {% endif %}
 <section class="section visitor-map" id="visitor-map" data-visitor-map
   data-source="{{ stats_url | escape }}"
@@ -15,6 +15,9 @@
       <svg viewBox="0 0 1000 472" role="img" aria-label="{{ copy.map_label }}">
         {% for country in site.data.world %}
           <path data-region="{{ country.code }}" d="{{ country.path }}"/>
+        {% endfor %}
+        {% for region in site.data.world_points %}
+          <circle data-region="{{ region.code }}" cx="{{ region.x }}" cy="{{ region.y }}" r="4" hidden/>
         {% endfor %}
       </svg>
       <div class="map-legend" data-map-legend hidden>

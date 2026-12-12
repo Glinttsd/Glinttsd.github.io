@@ -1,6 +1,6 @@
 # Visitor map setup
 
-The site renders a country-level world map in both languages. It displays a message until real statistics are available. The basemap comes from [Natural Earth 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/).
+The site renders a country-level world map in both languages. It displays a message until real statistics are available. The basemap comes from [Natural Earth 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/). Regions absent from that basemap use label points from [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) when they have recorded visits.
 
 ## Collect new statistics
 
