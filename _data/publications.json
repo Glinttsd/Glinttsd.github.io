@@ -109,7 +109,7 @@
     "figure": "images/Vina-GPU 2.1.png",
     "summary_en": "This work presents [Vina-GPU 2.1 ![](https://img.shields.io/github/stars/DeltaGroupNJUPT/Vina-GPU-2.1?style=social)](https://github.com/DeltaGroupNJUPT/Vina-GPU-2.1), aimed at enhancing the docking speed and precision of AutoDock Vina and its derivatives through the integration of novel algorithms to facil-itate improved docking and virtual screening outcomes.",
     "summary_zh": "引入新的算法以提高 GPU 分子对接与虚拟筛选的效率和精度。",
-    "featured": false,
+    "featured": true,
     "figure_width": 3235,
     "figure_height": 3382
   },
@@ -185,7 +185,7 @@
     "figure": "images/Vina-GPU2.0.png",
     "summary_en": "This work presents [Vina-GPU 2.0 ![](https://img.shields.io/github/stars/DeltaGroupNJUPT/Vina-GPU-2.0?style=social)](https://github.com/DeltaGroupNJUPT/Vina-GPU-2.0) to further accelerate AutoDock Vina and its derivatives with graphics processing units.",
     "summary_zh": "将 GPU 加速方案拓展至 AutoDock Vina 及其衍生工具。",
-    "featured": true,
+    "featured": false,
     "figure_width": 1750,
     "figure_height": 1717
   },
