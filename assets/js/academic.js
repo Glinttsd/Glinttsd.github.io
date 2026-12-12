@@ -39,13 +39,13 @@
   if (!scholar) return;
 
   const formatNumber = new Intl.NumberFormat(root.lang);
-  fetch(scholar.dataset.scholarSrc)
+  fetch(scholar.dataset.scholarSrc, { cache: 'no-cache' })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       if (!data) return;
       const total = document.querySelector('[data-scholar-total]');
       if (total && Number.isFinite(data.citedby)) {
-        total.textContent = `${total.dataset.label} · ${formatNumber.format(data.citedby)}`;
+        total.querySelector('[data-scholar-count]').textContent = `${total.dataset.label} · ${formatNumber.format(data.citedby)}`;
         total.hidden = false;
       }
       for (const link of document.querySelectorAll('[data-citation]')) {

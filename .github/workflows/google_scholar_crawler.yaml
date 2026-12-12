@@ -1,29 +1,66 @@
 name: Get Citation Data
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-scholar-citation-snapshot
 
 jobs:
-  build:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-    - uses: actions/checkout@v2
-    - name: Install Reqs
-      run: |
-        sudo apt-get install python3-setuptools
-    - name: Run
-      run: |
-        cd ./google_scholar_crawler
-        pip3 install -r requirements.txt
-        python3 main.py
-        cd ./results
-        git init
-        git config --local user.name "${GITHUB_ACTOR}"
-        export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-        git add *.json
-        git commit -m "Updated Citation Data"
-        git push "${remote_repo}" HEAD:google-scholar-stats --force
-      env: 
-        GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+      - uses: actions/checkout@v4
+      - name: Read the previous citation snapshot
+        shell: bash
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin google-scholar-stats || status=$?
+          case "$status" in
+            0)
+              git fetch origin refs/heads/google-scholar-stats:refs/remotes/origin/google-scholar-stats
+              git show origin/google-scholar-stats:gs_data.json > "$RUNNER_TEMP/scholar-previous.json"
+              ;;
+            2) ;;
+            *) exit "$status" ;;
+          esac
+      - name: Refresh from the public Google Scholar profile
+        env:
+          GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+        run: |
+          if [ -z "$GOOGLE_SCHOLAR_ID" ]; then
+            echo "Set the GOOGLE_SCHOLAR_ID repository secret."
+            exit 1
+          fi
+          curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-max-time 60 \
+            'https://scholar.google.com/citations' --get --data-urlencode "user=$GOOGLE_SCHOLAR_ID" --data 'hl=en' \
+            --output "$RUNNER_TEMP/scholar-profile.html"
+          python3 google_scholar_crawler/main.py "$RUNNER_TEMP/scholar-profile.html" \
+            "$RUNNER_TEMP/scholar-previous.json" "$RUNNER_TEMP/scholar-results"
+      - name: Publish the citation snapshot
+        shell: bash
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/google-scholar-stats; then
+            git switch -c google-scholar-stats --track origin/google-scholar-stats
+          else
+            git switch --orphan google-scholar-stats
+          fi
+          cp "$RUNNER_TEMP/scholar-results/gs_data.json" "$RUNNER_TEMP/scholar-results/gs_data_shieldsio.json" .
+          git add gs_data.json gs_data_shieldsio.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Google Scholar citation snapshot'
+            git push origin HEAD:refs/heads/google-scholar-stats
+          fi
+          for file in gs_data.json gs_data_shieldsio.json; do
+            if ! curl --fail --silent --show-error --max-time 15 --output /dev/null \
+              "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@google-scholar-stats/$file"; then
+              echo "::warning::The citation snapshot was published. The CDN cache may take longer to refresh."
+            fi
+          done

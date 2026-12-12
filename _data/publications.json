@@ -185,7 +185,7 @@
     "figure": "images/Vina-GPU2.0.png",
     "summary_en": "This work presents [Vina-GPU 2.0 ![](https://img.shields.io/github/stars/DeltaGroupNJUPT/Vina-GPU-2.0?style=social)](https://github.com/DeltaGroupNJUPT/Vina-GPU-2.0) to further accelerate AutoDock Vina and its derivatives with graphics processing units.",
     "summary_zh": "将 GPU 加速方案拓展至 AutoDock Vina 及其衍生工具。",
-    "featured": false,
+    "featured": true,
     "figure_width": 1750,
     "figure_height": 1717
   },

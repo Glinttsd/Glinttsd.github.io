@@ -63,7 +63,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
         <h1 id="hero-title"><span lang="en">Shidi Tang</span> <span class="hero-name-zh" lang="zh-Hans">唐诗迪</span></h1>
-        <p class="affiliation">{{ copy.role }}<br>{{ copy.visiting }}</p>
+        <p class="affiliation">{{ copy.role }}</p>
         <p class="hero-focus">{{ copy.focus }}</p>
         <a class="button" href="#selected-publications">{{ copy.selected }} <span aria-hidden="true">↘</span></a>
         {% include academic-links.html %}
@@ -90,7 +90,12 @@
         <h2>{{ copy.about_title }}</h2>
         {{ copy.affiliations | markdownify }}
         {{ copy.degrees | markdownify }}
-        <p class="scholar-total" data-scholar-total data-label="{{ copy.citations }}" hidden></p>
+        <p class="scholar-total" data-scholar-total data-label="{{ copy.citations }}" hidden>
+          <a href="{{ author.googlescholar }}" title="Google Scholar">
+            <span class="profile-icon profile-icon-academic" aria-hidden="true">&#xe828;</span>
+            <span data-scholar-count></span>
+          </a>
+        </p>
       </section>
       <section id="-news">
         <h2>{{ copy.news }}</h2>

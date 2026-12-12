@@ -195,7 +195,8 @@ h3 { font-size: clamp(1.42rem, 2.1vw, 2.28rem); letter-spacing: -.018em; }
 .chronology p { margin: 0; }
 .chronology-date { white-space: nowrap; color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
 .service-list { margin: 0; padding-left: 1.2rem; }
-.scholar-total { font-size: .9rem; color: var(--muted); }
+.scholar-total { font-size: .9rem; }
+.scholar-total a { display: inline-flex; align-items: center; gap: .35rem; }
 
 .map-subtitle { color: var(--muted); margin-top: -.95rem; }
 .map-grid { display: grid; grid-template-columns: 2.15fr 1fr; align-items: start; gap: 1.75rem; margin-top: 1.8rem; }
