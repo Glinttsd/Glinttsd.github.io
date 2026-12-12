@@ -7,10 +7,15 @@
 
 # Site Settings
 title                    : "Shidi Tang (唐诗迪)"
-description              : "Third year PhD student at Southest University (SEU) interested in parallel computing, efficient machine learning, domain specific architecture
-"
+description              : "PhD candidate at Southeast University working on hardware accelerators, efficient machine learning, and parallel computing."
+url                      : "https://glinttsd.github.io"
+baseurl                  : ""
 repository               : "Glinttsd/Glinttsd.github.io"
 google_scholar_stats_use_cdn : true
+
+visitor_analytics:
+  site: "" # GoatCounter site code, without .goatcounter.com
+  data_url: "" # Optional public JSON endpoint for existing aggregate data
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
@@ -153,6 +158,7 @@ whitelist:
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
+  - jekyll-redirect-from
   - jemoji
 
 

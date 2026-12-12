@@ -49,7 +49,8 @@ AcadHomepage
     1. `author`: 主页作者信息，包括其他网页、Email、所在城市、大学等。
     1. `google_scholar_stats_use_cdn`: 使用CDN读取存储于`https://raw.githubusercontent.com/`的google scholar引用统计数据，防止中国大陆地区被墙无法访问的情况。但是CDN有缓存，因此`google_scholar_stats_use_cdn : True`时，引用数据更新会有延迟。
     1. 更多的配置信息在注释中有详细描述。
-1. 将你的主页内容添加到 [_pages/about.md](../_pages/about.md).
+1. 在 [academic.yml](../_data/academic.yml) 中维护动态和学术经历，在 [site_copy.yml](../_data/site_copy.yml) 中维护中英文站点文字，在 [publications.json](../_data/publications.json) 中维护论文。两种语言共用论文链接和 Google Scholar 引用 ID。
+1. 配置访客统计或导入地区汇总时，参阅[访客地图配置](visitor-map.md)。
 1. 你的主页将会被部署到`https://USERNAME.github.io`.
 
 ## 本地调试

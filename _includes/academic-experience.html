@@ -1,0 +1,11 @@
+<ul class="chronology">
+  {% for entry in include.entries %}
+    <li>
+      <span class="chronology-date">{% if lang == 'zh' %}{{ entry.dates_zh | default: entry.dates }}{% else %}{{ entry.dates }}{% endif %}</span>
+      <div>
+        <strong>{% if lang == 'zh' %}{{ entry.title_zh }}{% else %}{{ entry.title }}{% endif %}</strong>
+        <p>{% if lang == 'zh' %}{{ entry.place_zh }}{% else %}{{ entry.place }}{% endif %}</p>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

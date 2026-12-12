@@ -1,0 +1,90 @@
+en:
+  lang: en
+  description: "Shidi Tang is a PhD candidate at Southeast University working on hardware accelerators, efficient machine learning, and parallel computing."
+  skip: Skip to content
+  about: About
+  publications: Publications
+  news: News
+  academic: Academic profile
+  contact: Contact
+  light: Switch to light theme
+  dark: Switch to dark theme
+  role: PhD candidate, Southeast University
+  visiting: Visiting PhD student, Vrije Universiteit Brussel
+  focus: I work on hardware accelerators, efficient machine learning, and parallel computing.
+  author_links: Research profiles and contact links
+  portrait: Portrait of Shidi Tang
+  selected: Selected publications
+  all_publications: View all
+  paper: Paper
+  project: Project
+  details: Abstract and links
+  citations: Citations
+  figure: Research figure for
+  about_title: About me
+  affiliations: >-
+    I am a PhD candidate advised by [Prof. Ming](https://ic.seu.edu.cn/2022/0411/c2210a404378/page.htm) in the [EECS-Ling Lab](https://github.com/ECAS-Ling), [School of Integrated Circuits](https://ic.seu.edu.cn/), [Southeast University](https://www.seu.edu.cn/). I am also a visiting PhD student advised by [Prof. Bruno da Silva](https://researchportal.vub.be/en/persons/bruno-tiago-da-silva-gomes/) in [ETRO](https://www.etrovub.be/) at [Vrije Universiteit Brussel](https://www.vub.be/nl).
+  degrees: I received my B.S. from Central China Normal University (CCNU) and my M.S. from Nanjing University of Posts and Telecommunications (NJUPT).
+  awards: Honors and awards
+  education: Education
+  internships: Internships
+  service: Academic service
+  reviewer: Reviewer for
+  location: Nanjing, China
+  map: Visitor map
+  map_description: Cumulative visits by country or region
+  map_label: World map of visits by country or region
+  country: Country or region
+  visits: Visits
+  no_stats: Visitor statistics will appear here once data is available.
+  unavailable: Visitor statistics are temporarily unavailable.
+  fewer: Fewer visits
+  more: More visits
+  coverage: Data since
+  updated: Last updated
+  top: Back to top
+zh:
+  lang: zh-Hans
+  description: "唐诗迪，东南大学博士研究生，研究方向包括专用硬件加速器、高效机器学习与并行计算。"
+  skip: 跳到正文
+  about: 关于
+  publications: 论文
+  news: 动态
+  academic: 学术经历
+  contact: 联系
+  light: 切换到浅色主题
+  dark: 切换到深色主题
+  role: 东南大学博士研究生
+  visiting: 布鲁塞尔自由大学访问博士生
+  focus: 我的研究方向包括专用硬件加速器、高效机器学习与并行计算。
+  author_links: 学术档案与联系方式
+  portrait: 唐诗迪的个人照片
+  selected: 精选论文
+  all_publications: 查看全部
+  paper: 论文
+  project: 项目
+  details: 摘要与链接
+  citations: 引用
+  figure: 论文配图
+  about_title: 个人简介
+  affiliations: >-
+    我在[东南大学](https://www.seu.edu.cn/)[集成电路学院](https://ic.seu.edu.cn/)的 [EECS-Ling 实验室](https://github.com/ECAS-Ling)攻读博士学位，导师为[凌明教授](https://ic.seu.edu.cn/2022/0411/c2210a404378/page.htm)。我也在[布鲁塞尔自由大学](https://www.vub.be/nl)的 [ETRO](https://www.etrovub.be/) 担任访问博士生，由 [Bruno da Silva 教授](https://researchportal.vub.be/en/persons/bruno-tiago-da-silva-gomes/)指导。
+  degrees: 我本科毕业于华中师范大学（CCNU），硕士毕业于南京邮电大学（NJUPT）。
+  awards: 荣誉与奖项
+  education: 教育经历
+  internships: 实习经历
+  service: 学术服务
+  reviewer: 学术期刊审稿
+  location: 中国南京
+  map: 访客地图
+  map_description: 按国家或地区统计的累计访问量
+  map_label: 按国家或地区着色的全球访客地图
+  country: 国家或地区
+  visits: 访问量
+  no_stats: 有可用数据后将在此显示访客统计。
+  unavailable: 暂时无法加载访客统计。
+  fewer: 访问较少
+  more: 访问较多
+  coverage: 统计起始于
+  updated: 最后更新
+  top: 返回顶部

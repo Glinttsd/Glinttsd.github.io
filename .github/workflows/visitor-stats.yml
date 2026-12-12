@@ -1,0 +1,45 @@
+name: Update visitor map statistics
+
+on:
+  schedule:
+    - cron: '27 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visitor-map-statistics
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch && vars.GOATCOUNTER_SITE != '' && vars.GOATCOUNTER_START_DATE != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch country totals
+        env:
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          GOATCOUNTER_START_DATE: ${{ vars.GOATCOUNTER_START_DATE }}
+        run: python3 .github/scripts/sync-visitors.py "$RUNNER_TEMP/visitors.json"
+      - name: Publish the aggregate snapshot
+        shell: bash
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin visitor-stats || status=$?
+          case "$status" in
+            0)
+              git fetch origin refs/heads/visitor-stats:refs/remotes/origin/visitor-stats
+              git switch -c visitor-stats --track origin/visitor-stats
+              ;;
+            2) git switch --orphan visitor-stats ;;
+            *) exit "$status" ;;
+          esac
+          cp "$RUNNER_TEMP/visitors.json" visitors.json
+          git add visitors.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update aggregate visitor statistics'
+          git push origin HEAD:refs/heads/visitor-stats

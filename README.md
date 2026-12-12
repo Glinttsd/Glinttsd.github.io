@@ -46,14 +46,8 @@ Some examples:
     1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
     1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
     1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
+1. Edit `_data/academic.yml` for news and academic experience, `_data/site_copy.yml` for English and Chinese site text, and `_data/publications.json` for publications. Both languages share the same publication identifiers and links. The `citation` value is the full `citation_for_view` identifier from Google Scholar.
+1. See [visitor map setup](docs/visitor-map.md) to enable statistics or import aggregate country totals.
 1. Your page will be published at `https://USERNAME.github.io`.
 
 ## Debug Locally

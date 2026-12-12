@@ -1,0 +1,31 @@
+<article class="publication{% if include.featured %} publication-featured{% endif %}"{% unless include.featured %} id="{{ include.paper.slug }}"{% endunless %}>
+  {% assign paper = include.paper %}
+  <p class="publication-venue"><span>{{ paper.venue }}</span> <span>{{ paper.year }}</span></p>
+  <div class="publication-content">
+    {% if include.featured %}
+      <h3><a href="#{{ paper.slug }}">{{ paper.short_title }}</a></h3>
+      <p>{% if lang == 'zh' %}{{ paper.title_zh }}{% else %}{{ paper.title | split: ': ' | last }}{% endif %}</p>
+      <a class="text-link" href="{{ paper.paper | escape }}">{{ copy.paper }} <span aria-hidden="true">↗</span></a>
+    {% else %}
+      <h3><a href="{{ paper.paper | escape }}" lang="en">{{ paper.title }}</a></h3>
+      {% if lang == 'zh' %}<p class="publication-translation">{{ paper.title_zh }}</p>{% endif %}
+      <p class="publication-authors">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      <p class="publication-meta" lang="en">{{ paper.venue_details | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      <div class="publication-links">
+        <a href="{{ paper.paper | escape }}">{{ copy.paper }} <span aria-hidden="true">↗</span></a>
+        <a href="{{ paper.project | escape }}">{{ copy.project }} <span aria-hidden="true">↗</span></a>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ paper.citation | split: ':' | first }}&amp;citation_for_view={{ paper.citation }}" data-citation="{{ paper.citation }}" data-label="{{ copy.citations }}">Google Scholar</a>
+      </div>
+      <details>
+        <summary>{{ copy.details }}</summary>
+        <div class="publication-abstract">
+          {% if lang == 'zh' %}{{ paper.summary_zh | markdownify }}{% endif %}
+          <div{% if lang == 'zh' %} lang="en"{% endif %}>{{ paper.summary_en | markdownify }}</div>
+        </div>
+      </details>
+    {% endif %}
+  </div>
+  {% if paper.figure %}
+    <img class="publication-figure" src="{{ paper.figure | relative_url | replace: ' ', '%20' }}" width="{{ paper.figure_width }}" height="{{ paper.figure_height }}" loading="{% if include.featured %}eager{% else %}lazy{% endif %}" decoding="async" alt="{{ copy.figure }} {{ paper.short_title }}">
+  {% endif %}
+</article>

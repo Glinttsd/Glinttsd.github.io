@@ -1,0 +1,169 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign copy = site.data.site_copy[lang] %}
+{% assign academic = site.data.academic %}
+{% assign author = site.author %}
+{% assign visitor_site = site.visitor_analytics.site | default: '' | strip %}
+<!doctype html>
+<html lang="{{ copy.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ copy.description | escape }}">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ copy.description | escape }}">
+  <meta property="og:image" content="{{ author.avatar | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="{% if lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ '/zh/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
+  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
+  {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">{% endif %}
+  <script>
+    try {
+      const theme = localStorage.getItem('academic-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/visitor-map.js' | relative_url }}"></script>
+  {% if visitor_site != '' and jekyll.environment == 'production' %}
+    <script data-goatcounter="https://{{ visitor_site | escape }}.goatcounter.com/count" data-goatcounter-settings='{"path":"/"}' async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+  {% if site.google_analytics_id and site.google_analytics_id != empty %}{% include analytics.html %}{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ copy.skip }}</a>
+  <header class="masthead frame" id="top">
+    <a class="wordmark" href="#top" lang="en">Shidi Tang</a>
+    <nav class="main-nav" aria-label="{% if lang == 'zh' %}主导航{% else %}Main navigation{% endif %}">
+      <a href="#about-me">{{ copy.about }}</a>
+      <a href="#-publications">{{ copy.publications }}</a>
+      <a href="#-news">{{ copy.news }}</a>
+      <a href="#academic-profile">{{ copy.academic }}</a>
+      <a href="#contact">{{ copy.contact }}</a>
+    </nav>
+    <div class="preferences">
+      <nav class="languages" aria-label="Language / 语言">
+        <a href="{{ '/' | relative_url }}" lang="en" hreflang="en" data-language{% if lang == 'en' %} aria-current="page"{% endif %}>EN</a><span aria-hidden="true">/</span><a href="{{ '/zh/' | relative_url }}" lang="zh-Hans" hreflang="zh-Hans" data-language{% if lang == 'zh' %} aria-current="page"{% endif %}>中文</a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="{{ copy.dark }}" data-theme-toggle data-light-label="{{ copy.light }}" data-dark-label="{{ copy.dark }}" hidden>
+        <span class="icon-moon" aria-hidden="true">&#xf186;</span>
+        <span class="icon-sun" aria-hidden="true">&#xf185;</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="frame" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title"><span lang="en">Shidi Tang</span> <span class="hero-name-zh" lang="zh-Hans">唐诗迪</span></h1>
+        <p class="affiliation">{{ copy.role }}<br>{{ copy.visiting }}</p>
+        <p class="hero-focus">{{ copy.focus }}</p>
+        <a class="button" href="#selected-publications">{{ copy.selected }} <span aria-hidden="true">↘</span></a>
+        {% include academic-links.html %}
+      </div>
+      <figure class="portrait">
+        <div class="portrait-photo"><img src="{{ author.avatar | relative_url }}" width="512" height="512" alt="{{ copy.portrait }}" fetchpriority="high"></div>
+        <img src="{{ '/images/chip-traces.webp' | relative_url }}" class="portrait-traces" alt="" width="100" height="100">
+      </figure>
+    </section>
+
+    <section class="section" id="selected-publications">
+      <div class="section-heading">
+        <h2>{{ copy.selected }}</h2>
+        <a class="text-link" href="#-publications">{{ copy.all_publications }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% assign featured = site.data.publications | where: 'featured', true %}
+      {% for paper in featured %}
+        {% include academic-publication.html paper=paper featured=true %}
+      {% endfor %}
+    </section>
+
+    <div class="profile-grid section">
+      <section id="about-me">
+        <h2>{{ copy.about_title }}</h2>
+        {{ copy.affiliations | markdownify }}
+        {{ copy.degrees | markdownify }}
+        <p class="scholar-total" data-scholar-total data-label="{{ copy.citations }}" hidden></p>
+      </section>
+      <section id="-news">
+        <h2>{{ copy.news }}</h2>
+        <ul class="chronology news">
+          {% for entry in academic.news %}
+            <li><time class="chronology-date" datetime="{{ entry.date }}">{{ entry.date }}</time><div>{{ entry[lang] | markdownify }}</div></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <section class="section" id="-publications">
+      <div class="section-heading"><h2>{{ copy.publications }}</h2></div>
+      {% assign all_papers = site.data.publications | sort: 'year' | reverse %}
+      {% for paper in all_papers %}
+        {% include academic-publication.html paper=paper %}
+      {% endfor %}
+    </section>
+
+    <section class="section" id="academic-profile">
+      <div class="section-heading"><h2>{{ copy.academic }}</h2></div>
+      <nav class="profile-links academic-jumps" aria-label="{{ copy.academic }}">
+        <a href="#-honors-and-awards">{{ copy.awards }}</a>
+        <a href="#-educations">{{ copy.education }}</a>
+        <a href="#-internships">{{ copy.internships }}</a>
+        <a href="#-service">{{ copy.service }}</a>
+      </nav>
+      <div class="profile-grid">
+        <section id="-honors-and-awards">
+          <h3>{{ copy.awards }}</h3>
+          <ul class="chronology">
+            {% for entry in academic.awards %}
+              <li><span class="chronology-date">{{ entry.year }}</span><div>{{ entry[lang] | markdownify }}</div></li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section id="-educations">
+          <h3>{{ copy.education }}</h3>
+          {% include academic-experience.html entries=academic.education %}
+        </section>
+        <section id="-internships">
+          <h3>{{ copy.internships }}</h3>
+          {% include academic-experience.html entries=academic.internships %}
+        </section>
+        <section id="-service">
+          <h3>{{ copy.service }}</h3>
+          <p>{{ copy.reviewer }}</p>
+          <ul class="service-list">
+            {% for venue in academic.service %}<li lang="en">{{ venue }}</li>{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>{{ copy.contact }}</h2>
+      <p>{{ copy.location }}</p>
+      {% include academic-links.html %}
+    </section>
+
+    {% include visitor-map.html %}
+  </main>
+  <footer class="frame footer">
+    <span>Shidi Tang · 唐诗迪</span>
+    <a href="#top">{{ copy.top }} <span aria-hidden="true">↑</span></a>
+  </footer>
+  {% if site.repository %}
+    {% if site.google_scholar_stats_use_cdn %}
+      {% assign scholar_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/gs_data.json' %}
+    {% else %}
+      {% assign scholar_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/gs_data.json' %}
+    {% endif %}
+    <span hidden data-scholar-src="{{ scholar_url | escape }}"></span>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,68 @@
+education:
+  - dates: 2023–present
+    dates_zh: 2023–至今
+    title: PhD student
+    title_zh: 博士研究生
+    place: Southeast University (SEU), Nanjing, China
+    place_zh: 东南大学，中国南京
+  - dates: 2026–present
+    dates_zh: 2026–至今
+    title: Visiting PhD student
+    title_zh: 访问博士生
+    place: Vrije Universiteit Brussel (VUB), Brussels, Belgium
+    place_zh: 布鲁塞尔自由大学，比利时布鲁塞尔
+  - dates: 2020–2023
+    title: M.S. in Biomedical Engineering
+    title_zh: 生物医学工程硕士
+    place: Nanjing University of Posts and Telecommunications (NJUPT), Nanjing, China
+    place_zh: 南京邮电大学，中国南京
+  - dates: 2016–2019
+    title: B.S. in Communication Engineering
+    title_zh: 通信工程学士
+    place: Central China Normal University (CCNU), Wuhan, China
+    place_zh: 华中师范大学，中国武汉
+internships:
+  - dates: Aug–Dec 2026
+    dates_zh: 2026年8月–12月
+    title: Intern
+    title_zh: 实习生
+    place: Huawei 2012 Laboratories, Central Research Institute
+    place_zh: 华为 2012 中央研究院
+  - dates: Jul 2022–Jul 2023
+    dates_zh: 2022年7月–2023年7月
+    title: Research Intern
+    title_zh: 研究实习生
+    place: Microsoft Research Asia (MSRA), AI for Science group, Beijing, China
+    place_zh: 微软亚洲研究院（MSRA），AI for Science 组，中国北京
+news:
+  - date: '2025-11'
+    en: '[Equicore: Accelerating Clebsch-Gordan Tensor Product of Equivariant Neural Networks on FPGA](#equicore) was accepted to [DATE 2026](https://www.date-conference.com/).'
+    zh: '[Equicore](#equicore) 被 [DATE 2026](https://www.date-conference.com/) 接收。'
+  - date: '2025-09'
+    en: '[Diff-DiT](https://ieeexplore.ieee.org/abstract/document/11240791) was selected as a **Best Paper Award Candidate** at [ICCAD 2025](https://2025.iccad.com/).'
+    zh: '[Diff-DiT](https://ieeexplore.ieee.org/abstract/document/11240791) 入围 [ICCAD 2025](https://2025.iccad.com/) 最佳论文候选。'
+  - date: '2025-07'
+    en: '[Diff-DiT: Temporal Differential Accelerator for Low-bit Diffusion Transformers on FPGA](https://ieeexplore.ieee.org/abstract/document/11240791) was accepted to [ICCAD 2025](https://2025.iccad.com/).'
+    zh: '[Diff-DiT](https://ieeexplore.ieee.org/abstract/document/11240791) 被 [ICCAD 2025](https://2025.iccad.com/) 接收。'
+awards:
+  - year: 2026
+    en: National Scholarship for Graduate Students
+    zh: 研究生国家奖学金
+  - year: 2025
+    en: '[Best Paper Award Candidate](https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad25/uploads/ICCAD_2025_Program_v20.pdf), International Conference on Computer-Aided Design (ICCAD)'
+    zh: '[最佳论文奖候选](https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad25/uploads/ICCAD_2025_Program_v20.pdf)，国际计算机辅助设计会议（ICCAD）'
+  - year: 2025
+    en: 'Gold Award, [The 2nd Global Digital Intelligence Education Innovation Competition](https://www.bohrium.com/competitions/2625276900?tab=introduce)'
+    zh: '[第二届全球数智教育创新大赛](https://www.bohrium.com/competitions/2625276900?tab=introduce)金奖'
+  - year: 2025
+    en: '[Zhangjiang High-Tech Scholarship](https://ic.seu.edu.cn/2025/1024/c47790a543604/page.htm)'
+    zh: '[张江高科奖学金](https://ic.seu.edu.cn/2025/1024/c47790a543604/page.htm)'
+  - year: 2023
+    en: Stars of Tomorrow Internship Program Award, Microsoft Research Asia (MSRA)
+    zh: 微软亚洲研究院（MSRA）「明日之星」实习生项目奖
+service:
+  - IEEE Transactions on Sustainable Computing
+  - The Journal of Supercomputing
+  - "IEEE Transactions on Circuits and Systems—Part II: Express Briefs"
+  - Parallel Computing
+  - IEEE Transactions on Circuits and Systems for Artificial Intelligence
