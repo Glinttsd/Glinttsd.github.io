@@ -14,7 +14,7 @@ repository               : "Glinttsd/Glinttsd.github.io"
 google_scholar_stats_use_cdn : true
 
 visitor_analytics:
-  site: "" # GoatCounter site code, without .goatcounter.com
+  site: "shidi" # GoatCounter site code, without .goatcounter.com
   data_url: "" # Optional public JSON endpoint for existing aggregate data
 
 # google analytics
