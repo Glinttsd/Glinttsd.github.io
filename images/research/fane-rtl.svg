@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="430" viewBox="0 0 1040 430" role="img" aria-labelledby="heading description">
+  <title id="heading">FANE FP8 multiply–accumulate datapath</title>
+  <desc id="description">Schematic drawn from the published fane_mac.v module. Two registered operands feed the approximate multiplier and cascade outputs. The registered product and delayed partial sum feed the FP8 adder and output register.</desc>
+  <!-- https://github.com/hanbao04/FANE-FPGA-based-FP8-Approximate-Neural-Network-Engine/blob/08fc8be19c23b1a8ab01608187c9e3b4861fe4ee/hw/fane_paper/conv/v_paper/fane_mac.v -->
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#254452"/>
+    </marker>
+    <g id="reg">
+      <rect width="64" height="56" rx="4" fill="#edf2fa" stroke="#526c89" stroke-width="2.5"/>
+      <path d="m24 56 8-8 8 8" fill="none" stroke="#526c89" stroke-width="2.5"/>
+      <text x="32" y="35" text-anchor="middle" font-size="21">Reg</text>
+    </g>
+  </defs>
+  <rect width="1040" height="430" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#173844">
+    <text x="22" y="38" font-size="30" font-weight="bold">FANE · FP8 MAC</text>
+    <text x="1017" y="37" text-anchor="end" fill="#4f6872" font-size="22">RTL schematic · fane_mac.v</text>
+    <path d="M22 58H1018" stroke="#cbd6db" stroke-width="2"/>
+    <text x="36" y="166">A</text>
+    <text x="36" y="246">B</text>
+    <text x="17" y="371">Sum</text>
+    <use xlink:href="#reg" x="121" y="130"/>
+    <use xlink:href="#reg" x="121" y="210"/>
+    <use xlink:href="#reg" x="121" y="335"/>
+    <use xlink:href="#reg" x="347" y="335"/>
+    <use xlink:href="#reg" x="548" y="335"/>
+    <use xlink:href="#reg" x="548" y="170"/>
+    <use xlink:href="#reg" x="857" y="207"/>
+    <rect x="281" y="126" width="196" height="144" rx="9" fill="#d2ebe5" stroke="#36786f" stroke-width="3"/>
+    <rect x="696" y="165" width="118" height="140" rx="9" fill="#f9e7d0" stroke="#986239" stroke-width="3"/>
+    <g fill="none" stroke="#254452" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M67 158H117"/>
+      <path d="M67 238H117"/>
+      <path d="M76 363H117"/>
+      <path d="M185 158H277"/>
+      <path d="M185 238H277"/>
+      <path d="M231 158V94H289"/>
+      <path d="M231 238V303H289"/>
+      <path d="M477 198H544"/>
+      <path d="M612 198H692"/>
+      <path d="M185 363H343"/>
+      <path d="M411 363H544"/>
+      <path d="M612 363H650V272H692"/>
+      <path d="M814 235H853"/>
+      <path d="M921 235H960"/>
+    </g>
+    <circle cx="231" cy="158" r="5" fill="#254452"/>
+    <circle cx="231" cy="238" r="5" fill="#254452"/>
+    <text x="303" y="101" font-size="21">Cascade A</text>
+    <text x="303" y="310" font-size="21">Cascade B</text>
+    <g text-anchor="middle" font-weight="bold" font-size="28">
+      <text x="379" y="190">FP8</text>
+      <text x="379" y="225">AddMul</text>
+      <text x="755" y="227">FP8</text>
+      <text x="755" y="260">Adder</text>
+    </g>
+    <text x="970" y="243">Acc</text>
+  </g>
+</svg>

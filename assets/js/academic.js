@@ -35,6 +35,59 @@
   syncLanguageLinks();
   window.addEventListener('hashchange', syncLanguageLinks);
 
+  const menu = document.querySelector('.menu-switch');
+  const header = document.querySelector('.masthead');
+  if (menu && header) {
+    menu.hidden = false;
+    const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    const close = () => menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!isOpen())));
+    document.addEventListener('click', event => {
+      if (!header.contains(event.target) || event.target.closest('a')) close();
+    });
+    header.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isOpen()) {
+        close();
+        menu.focus();
+      }
+    });
+    header.addEventListener('focusout', event => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) close();
+    });
+  }
+
+  const yearFilter = document.querySelector('.year-filter');
+  if (yearFilter) {
+    const papers = document.querySelectorAll('.publication[data-year]');
+    function applyYear() {
+      for (const paper of papers) {
+        paper.hidden = Boolean(yearFilter.value) && paper.dataset.year !== yearFilter.value;
+      }
+    }
+    yearFilter.hidden = false;
+    yearFilter.addEventListener('change', applyYear);
+
+    // Links from highlights and news must still reach papers excluded by the filter.
+    function resetYear() {
+      yearFilter.value = '';
+      applyYear();
+    }
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !yearFilter.value) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (link.hasAttribute('data-show-all') || target?.matches('.publication[hidden]')) resetYear();
+    });
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches('.publication[hidden]')) {
+        resetYear();
+        target.scrollIntoView();
+      }
+    });
+  }
+
   const scholar = document.querySelector('[data-scholar-src]');
   if (!scholar) return;
 

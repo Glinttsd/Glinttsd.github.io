@@ -1,10 +1,10 @@
-<nav class="profile-links profile-links-with-icons" aria-label="{{ copy.author_links }}">
+<nav class="profile-links" aria-label="{{ include.label | default: copy.author_links }}">
   <a href="mailto:{{ site.author.email }}">
-    <span class="profile-icon" aria-hidden="true">&#xf0e0;</span>
+    {% include icons/mail.svg %}
     <span class="profile-label">{{ site.author.email }}</span>
   </a>
   <a href="{{ site.author.googlescholar }}">
-    <span class="profile-icon profile-icon-academic" aria-hidden="true">&#xe828;</span>
+    {% include icons/graduation-cap.svg %}
     <span class="profile-label">Google Scholar</span>
   </a>
   <a href="https://github.com/{{ site.author.github }}">
@@ -12,7 +12,7 @@
     <span class="profile-label">GitHub</span>
   </a>
   <a href="{{ site.author.orcid }}">
-    <span class="profile-icon profile-icon-academic" aria-hidden="true">&#xe840;</span>
+    <span class="profile-icon" aria-hidden="true">&#xe840;</span>
     <span class="profile-label">ORCID</span>
   </a>
   <a href="{{ site.author.researchgate }}">

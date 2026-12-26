@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
           curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-max-time 60 \
-            'https://scholar.google.com/citations' --get --data-urlencode "user=$GOOGLE_SCHOLAR_ID" --data 'hl=en' \
+            'https://scholar.google.com/citations' --get --data-urlencode "user=$GOOGLE_SCHOLAR_ID" --data 'hl=en&pagesize=100&oe=UTF-8' \
             --output "$RUNNER_TEMP/scholar-profile.html"
           python3 google_scholar_crawler/main.py "$RUNNER_TEMP/scholar-profile.html" \
             "$RUNNER_TEMP/scholar-previous.json" "$RUNNER_TEMP/scholar-results"

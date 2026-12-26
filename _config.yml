@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Shidi Tang (唐诗迪)"
-description              : "PhD candidate at Southeast University working on hardware accelerators, efficient machine learning, and parallel computing."
+description              : "PhD candidate at Southeast University working on algorithm–hardware co-design for generative AI and GPU-accelerated systems for drug discovery and development."
 url                      : "https://glinttsd.github.io"
 baseurl                  : ""
 repository               : "Glinttsd/Glinttsd.github.io"

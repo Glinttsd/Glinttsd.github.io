@@ -1,23 +1,29 @@
 en:
   lang: en
-  description: "Shidi Tang is a PhD candidate at Southeast University working on hardware accelerators, efficient machine learning, and parallel computing."
+  description: "Shidi Tang is a PhD candidate at Southeast University working on algorithm–hardware co-design for generative AI and GPU-accelerated systems for drug discovery and development."
   skip: Skip to content
+  menu: Main navigation
   about: About
   publications: Publications
   news: News
   academic: Academic profile
+  experience: Experience
   contact: Contact
   light: Switch to light theme
   dark: Switch to dark theme
   role: PhD candidate, Southeast University
-  focus: I work on hardware accelerators, efficient machine learning, and parallel computing.
+  focus: I work on algorithm–hardware co-design for generative AI and GPU-accelerated systems for drug discovery and development.
   author_links: Research profiles and contact links
   portrait: Portrait of Shidi Tang
-  selected: Representative publications
+  selected: Selected publications
+  view_work: View publications
   all_publications: View all
+  overview: Overview
+  all_years: All years
+  filter: Filter publications by year
   paper: Paper
   project: Project
-  details: Abstract and links
+  details: Abstract
   citations: Citations
   figure: Research figure for
   about_title: About me
@@ -44,24 +50,30 @@ en:
   top: Back to top
 zh:
   lang: zh-Hans
-  description: "唐诗迪，东南大学博士研究生，研究方向包括专用硬件加速器、高效机器学习与并行计算。"
+  description: "唐诗迪，东南大学博士研究生，研究方向包括面向生成式AI的算法-硬件协同设计、面向药物研发的GPU加速系统。"
   skip: 跳到正文
+  menu: 主导航
   about: 关于
   publications: 论文
   news: 动态
   academic: 学术经历
+  experience: 经历
   contact: 联系
   light: 切换到浅色主题
   dark: 切换到深色主题
   role: 东南大学博士研究生
-  focus: 我的研究方向包括专用硬件加速器、高效机器学习与并行计算。
+  focus: 面向生成式AI的算法-硬件协同设计、面向药物研发的GPU加速系统
   author_links: 学术档案与联系方式
   portrait: 唐诗迪的个人照片
   selected: 代表性论文
+  view_work: 查看论文
   all_publications: 查看全部
+  overview: 研究概述
+  all_years: 全部年份
+  filter: 按年份筛选论文
   paper: 论文
   project: 项目
-  details: 摘要与链接
+  details: 摘要
   citations: 引用
   figure: 论文配图
   about_title: 个人简介

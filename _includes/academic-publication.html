@@ -1,35 +1,32 @@
-<article class="publication{% if include.featured %} publication-featured{% endif %}"{% unless include.featured %} id="{{ include.paper.slug }}"{% endunless %}>
-  {% assign paper = include.paper %}
-  <p class="publication-venue"><span>{{ paper.venue }}</span> <span>{{ paper.year }}</span></p>
+{% assign paper = include.paper %}
+<article class="publication" id="{{ paper.slug }}" data-year="{{ paper.year }}">
+  <p class="venue" lang="en">{{ paper.venue }} <span>{{ paper.year }}</span></p>
   <div class="publication-content">
-    {% if include.featured %}
-      <h3><a href="#{{ paper.slug }}">{{ paper.short_title }}</a></h3>
-      {% if lang == 'zh' %}
-        {{ paper.featured_summary_zh | default: paper.summary_zh | markdownify }}
-      {% else %}
-        {{ paper.featured_summary_en | default: paper.summary_en | markdownify }}
-      {% endif %}
-      <a class="text-link" href="{{ paper.paper | escape }}">{{ copy.paper }} <span aria-hidden="true">↗</span></a>
-    {% else %}
-      <h3><a href="{{ paper.paper | escape }}" lang="en">{{ paper.title }}</a></h3>
-      {% if lang == 'zh' %}<p class="publication-translation">{{ paper.title_zh }}</p>{% endif %}
-      <p class="publication-authors">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-      <p class="publication-meta" lang="en">{{ paper.venue_details | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-      <div class="publication-links">
-        <a href="{{ paper.paper | escape }}">{{ copy.paper }} <span aria-hidden="true">↗</span></a>
-        <a href="{{ paper.project | escape }}">{{ copy.project }} <span aria-hidden="true">↗</span></a>
-        <a href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ paper.citation | split: ':' | first }}&amp;citation_for_view={{ paper.citation }}" data-citation="{{ paper.citation }}" data-label="{{ copy.citations }}">Google Scholar</a>
+    <h3 lang="en"><a href="{{ paper.paper | escape }}">{{ paper.title }}</a></h3>
+    {% if lang == 'zh' %}<p class="publication-translation">{{ paper.title_zh }}</p>{% endif %}
+    <p class="publication-authors">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <p class="publication-meta" lang="en">{{ paper.venue_details | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <div class="publication-links">
+      <a class="text-link" href="{{ paper.paper | escape }}" aria-label="{{ copy.paper }} · {{ paper.short_title | escape }}">{{ copy.paper }} {% include icons/arrow-up-right.svg %}</a>
+      {% assign project_url = paper.project | default: '' | strip %}
+      {% unless project_url == '' or project_url == paper.paper or project_url contains 'scholar.google.com/citations?' %}
+        <a class="text-link" href="{{ project_url | escape }}" aria-label="{{ copy.project }} · {{ paper.short_title | escape }}">{{ copy.project }} {% include icons/arrow-up-right.svg %}</a>
+      {% endunless %}
+      <a href="https://scholar.google.com/citations?view_op=view_citation&amp;user={{ paper.citation | split: ':' | first }}&amp;citation_for_view={{ paper.citation }}" data-citation="{{ paper.citation }}" data-label="{{ copy.citations }}">Google Scholar</a>
+    </div>
+    <details>
+      <summary aria-label="{{ copy.details }} · {{ paper.short_title | escape }}">{{ copy.details }} {% include icons/chevron-down.svg %}</summary>
+      <div class="publication-abstract">
+        {% if lang == 'zh' %}{{ paper.summary_zh | markdownify }}{% endif %}
+        <div lang="en">{{ paper.summary_en | markdownify }}</div>
       </div>
-      <details>
-        <summary>{{ copy.details }}</summary>
-        <div class="publication-abstract">
-          {% if lang == 'zh' %}{{ paper.summary_zh | markdownify }}{% endif %}
-          <div{% if lang == 'zh' %} lang="en"{% endif %}>{{ paper.summary_en | markdownify }}</div>
-        </div>
-      </details>
-    {% endif %}
+    </details>
   </div>
   {% if paper.figure %}
-    <img class="publication-figure" src="{{ paper.figure | relative_url | replace: ' ', '%20' }}" width="{{ paper.figure_width }}" height="{{ paper.figure_height }}" loading="{% if include.featured %}eager{% else %}lazy{% endif %}" decoding="async" alt="{{ copy.figure }} {{ paper.short_title }}">
+    {% capture default_alt %}{{ copy.figure }} {{ paper.short_title }}{% endcapture %}
+    {% assign figure_alt = paper.figure_alt[lang] | default: default_alt %}
+    <a class="publication-figure" href="{{ paper.figure | relative_url | replace: ' ', '%20' }}"{% if paper.figure_alt %} title="{{ figure_alt | escape }}"{% endif %}>
+      <img src="{{ paper.thumbnail | default: paper.figure | relative_url | replace: ' ', '%20' }}" width="{{ paper.figure_width }}" height="{{ paper.figure_height }}" loading="lazy" decoding="async" alt="{{ figure_alt | escape }}">
+    </a>
   {% endif %}
 </article>

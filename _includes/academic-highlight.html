@@ -1,0 +1,26 @@
+{% assign paper = include.paper %}
+<article class="highlight">
+  <a class="highlight-link" href="#{{ paper.slug }}">
+    {% if paper.cover %}
+      <div class="cover cover-{{ paper.slug }}">
+        <img src="{{ paper.cover | relative_url }}" width="900" height="600" alt="" decoding="async">
+      </div>
+    {% endif %}
+    <div class="highlight-title">
+      <h3 lang="en">{{ paper.short_title }}</h3>
+      <span class="venue" lang="en">{{ paper.venue }} {{ paper.year }}</span>
+    </div>
+  </a>
+  <p>{% if lang == 'zh' %}{{ paper.title_zh }}{% else %}{{ paper.caption | default: paper.title }}{% endif %}</p>
+  <div class="highlight-actions">
+    <a class="text-link" href="{{ paper.paper | escape }}" aria-label="{{ copy.paper }} · {{ paper.short_title | escape }}">{{ copy.paper }} {% include icons/arrow-up-right.svg %}</a>
+    <details>
+      <summary aria-label="{{ copy.overview }} · {{ paper.short_title | escape }}">{{ copy.overview }} {% include icons/chevron-down.svg %}</summary>
+      {% if lang == 'zh' %}
+        {{ paper.featured_summary_zh | default: paper.summary_zh | markdownify }}
+      {% else %}
+        {{ paper.featured_summary_en | default: paper.summary_en | markdownify }}
+      {% endif %}
+    </details>
+  </div>
+</article>
